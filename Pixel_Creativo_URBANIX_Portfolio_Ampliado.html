@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Creativo × URBANIX | Campaign Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+:root{--purple:#7955e8;--purple2:#a58cff;--ink:#111114;--paper:#f4f2f8;--muted:#aaa6b4;--lime:#d6ff54}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+h1,h2,h3,.brand,.eyebrow,.tag,.nav a,.big-type{font-family:Montserrat,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
+header{background:#111114;color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #29282e}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:-1.4px;font-size:20px}.brand span{color:var(--purple2)}
+.navlinks{display:flex;gap:30px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#d1ced8}
+.navlinks a:hover{color:var(--purple2)}.menu{display:none}
+.hero{background:#111114;color:white;overflow:hidden;position:relative;padding:92px 0 105px}
+.hero:after{content:"";position:absolute;width:530px;height:530px;border:1px solid #4c3b83;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 55px #17151e,0 0 0 56px #382c5c,0 0 0 110px #17151e,0 0 0 111px #30254d}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:2.8px;color:var(--purple2);font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-5px;margin:20px 0}
+.hero h1 span{color:var(--purple2)}.hero p{color:#c5c1cf;line-height:1.7;max-width:490px;font-size:16px}
+.button{display:inline-block;background:var(--purple);color:white;padding:15px 22px;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:22px}
+.hero-art{min-height:370px;position:relative;display:flex;align-items:center;justify-content:center}
+.orbit{width:330px;height:330px;border:1px solid #6850a6;border-radius:50%;position:absolute}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #45356f;border-radius:50%;inset:28px}.orbit:after{inset:62px}
+.hero-card{width:260px;height:325px;background:var(--purple);transform:rotate(7deg);padding:22px;position:relative;z-index:1;box-shadow:18px 18px 0 #282332}
+.hero-card small{font-weight:800;letter-spacing:2px;font-size:10px}.hero-card .model{position:absolute;inset:60px 25px 55px;background:linear-gradient(145deg,#c9b9ff,#5b3db9 48%,#17151e);clip-path:polygon(35% 0,67% 0,85% 22%,100% 100%,0 100%,15% 22%)}
+.hero-card strong{position:absolute;bottom:19px;left:20px;font:900 34px Montserrat;letter-spacing:-2px}
+.hero-card .sticker{position:absolute;right:-18px;top:45px;background:var(--lime);color:#111;padding:10px 12px;font:900 10px Montserrat;transform:rotate(12deg)}
+.strip{background:var(--purple);color:white;padding:17px 0;font:800 11px Montserrat;letter-spacing:2px;text-align:center}
+.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:42px}
+.section-head h2{font-size:clamp(34px,5vw,54px);letter-spacing:-2.5px;margin:10px 0 0}.section-head p{max-width:370px;color:#696572;line-height:1.65;margin:0}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:45px 0;border-top:1px solid #d8d4df}
+.project:nth-of-type(even) .visual{order:2}
+.project-copy .number{font:900 12px Montserrat;color:var(--purple);letter-spacing:2px}
+.project-copy h3{font-size:34px;letter-spacing:-1.5px;margin:13px 0 12px}.project-copy p{color:#686572;line-height:1.7;max-width:450px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.pill{border:1px solid #d5d0df;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:700;letter-spacing:.5px}
+.deliverables{font-size:12px;line-height:1.9;color:#56525f}.deliverables b{color:#17151e}
+.visual{min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:4px}
+.launch{background:#18151f}.launch .poster{width:76%;height:320px;background:linear-gradient(150deg,#a58cff,#6243c0 55%,#211a32);padding:22px;color:white;position:relative;overflow:hidden;box-shadow:12px 12px 0 #09090c}
+.poster .micro{font:800 9px Montserrat;letter-spacing:2px}.poster .drop{font:900 clamp(38px,5vw,64px)/.85 Montserrat;letter-spacing:-4px;margin-top:22px;position:relative;z-index:2}
+.silhouette{position:absolute;width:190px;height:220px;right:28px;bottom:0;background:linear-gradient(145deg,#29242f,#09090b);clip-path:polygon(30% 0,70% 0,88% 18%,100% 100%,0 100%,12% 18%)}
+.silhouette:before{content:"";position:absolute;width:70px;height:75px;border-radius:40% 40% 48% 48%;background:#b99b86;left:60px;top:-12px}
+.poster .bottomline{position:absolute;bottom:17px;left:20px;right:20px;display:flex;justify-content:space-between;font:700 9px Montserrat;letter-spacing:1px}
+.sale{background:#e9e3d7}.sale .sale-poster{width:76%;height:320px;background:#d8ff56;padding:24px;position:relative;overflow:hidden;color:#111}
+.sale-poster .sale-word{font:900 clamp(55px,7vw,88px)/.8 Montserrat;letter-spacing:-7px;margin-top:27px;position:relative;z-index:2}
+.sale-poster .circle{position:absolute;width:210px;height:210px;border-radius:50%;background:#171717;right:-22px;bottom:5px}
+.sale-poster .circle:after{content:"";position:absolute;inset:19px;border:1px solid #d8ff56;border-radius:50%}
+.sale-poster .discount{position:absolute;right:25px;bottom:75px;color:#d8ff56;font:900 48px Montserrat;z-index:2;transform:rotate(-10deg)}
+.sale-poster .sale-foot{position:absolute;bottom:18px;left:24px;font:800 9px Montserrat;letter-spacing:1px}
+.engage{background:#d8d0ff}.phone{width:220px;height:345px;border:8px solid #17151e;border-radius:27px;background:#faf9ff;position:relative;padding:18px 13px;box-shadow:13px 13px 0 #a28ee8}
+.phone-top{display:flex;justify-content:space-between;font-size:9px;font-weight:800}.story-label{font:800 9px Montserrat;letter-spacing:1px;margin:22px 0 12px;color:#6c55bc}
+.phone h4{font:900 25px/1 Montserrat;letter-spacing:-1px;margin:0}.outfit{height:110px;margin:13px 0;background:linear-gradient(130deg,#c7b6ff,#7152c8);display:flex;align-items:center;justify-content:center;color:white;font:900 13px Montserrat;letter-spacing:2px}
+.poll{background:white;border:1px solid #e0dbe9;border-radius:8px;padding:10px;margin-top:8px;font-size:10px;font-weight:700}.poll span{display:block;background:#dcd2ff;height:7px;border-radius:5px;margin-top:6px}
+.metrics{background:#111114;color:white;padding:75px 0}.metrics h2{font-size:38px;letter-spacing:-2px;margin:12px 0}.metrics p{color:#b9b5c1;max-width:560px;line-height:1.6}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}.metric{border:1px solid #393641;padding:24px}.metric strong{font:900 25px Montserrat;color:var(--purple2);display:block;margin-bottom:9px}.metric span{font-size:12px;color:#d2cfda}.note{font-size:10px!important;color:#918c9c!important;margin-top:20px}
+.footer{background:var(--purple);color:white;padding:55px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.footer h2{font:900 clamp(30px,5vw,52px) Montserrat;letter-spacing:-2px;margin:10px 0}.footer p{font-size:12px;color:#e4dcff}.footer .brand{font-size:15px}
+@media(max-width:760px){.navlinks{display:none}.menu{display:block;color:#ddd;font-size:11px}.hero{padding:65px 0}.hero-grid,.project{grid-template-columns:1fr}.hero-art{min-height:330px}.hero:after{right:-300px}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:18px}.project{gap:25px;padding:35px 0}.project:nth-of-type(even) .visual{order:0}.visual{min-height:330px}.metric-grid{grid-template-columns:1fr}.footer-inner{display:block}.footer-inner .brand{margin-top:35px}}
+
+.deep-dive{grid-column:1/-1;border-top:1px solid #d8d4df;padding-top:27px;margin-top:4px}
+.deep-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.deep-head h4{font:900 20px Montserrat;letter-spacing:-.7px;margin:6px 0}
+.deep-head p{font-size:12px;color:#77727f;max-width:440px;line-height:1.6;margin:0}
+.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.asset{background:#fff;border:1px solid #e1dce8;padding:15px;min-height:190px}
+.asset .asset-no{font:800 9px Montserrat;letter-spacing:1.5px;color:var(--purple)}
+.asset h5{font:800 14px Montserrat;margin:12px 0 7px}
+.asset p{font-size:11px;line-height:1.6;color:#6b6673;margin:0}
+.asset .sample{margin-top:13px;padding:12px;background:#f2eff9;font-size:11px;line-height:1.6;color:#302a3d}
+.asset .sample b{font-family:Montserrat}
+.copyline{font-size:11px;line-height:1.65;color:#514c59;margin-top:14px;padding:14px 16px;border-left:3px solid var(--purple);background:#f0edf6}
+.copyline strong{font:800 9px Montserrat;letter-spacing:1px;color:var(--purple);display:block;margin-bottom:5px}
+.strategy-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
+.strategy-box{background:#17151e;color:#fff;padding:17px}
+.strategy-box span{font:800 9px Montserrat;letter-spacing:1.5px;color:var(--purple2)}
+.strategy-box p{font-size:11px;line-height:1.65;color:#d0ccd7;margin:8px 0 0}
+@media(max-width:760px){.asset-grid,.strategy-row{grid-template-columns:1fr}.deep-head{display:block}.deep-head p{margin-top:8px}}
+
+
+/* Expanded campaign case studies */
+.campaign-kit{grid-column:1/-1;background:#fff;border:1px solid #e2deea;padding:30px;margin-top:-12px}
+.kit-head{display:flex;justify-content:space-between;gap:20px;align-items:start;border-bottom:1px solid #e7e3ec;padding-bottom:18px;margin-bottom:22px}
+.kit-head h4{font:900 19px Montserrat;margin:5px 0;letter-spacing:-.5px}
+.kit-head p{font-size:12px;color:#6c6874;line-height:1.6;max-width:470px;margin:0}
+.kit-label{font:800 9px Montserrat;letter-spacing:2px;color:var(--purple);text-transform:uppercase}
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.asset{border:1px solid #e7e3ec;background:#faf9fc;padding:12px}
+.asset-art{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;margin-bottom:12px}
+.asset h5{font:800 11px Montserrat;margin:0 0 6px}
+.asset p{font-size:11px;color:#6c6874;line-height:1.55;margin:0}
+.asset small{font:800 8px Montserrat;letter-spacing:1.4px;color:var(--purple);display:block;margin-bottom:6px}
+.launch-post{background:#1b1723;color:white;width:100%;height:100%;padding:17px;position:relative}
+.launch-post b{font:900 35px/.85 Montserrat;letter-spacing:-2px;display:block;margin-top:18px}
+.launch-post .mini-model{position:absolute;right:17px;bottom:0;width:95px;height:130px;background:linear-gradient(140deg,#c5b2ff,#4e348f,#08080a);clip-path:polygon(30% 0,70% 0,88% 18%,100% 100%,0 100%,12% 18%)}
+.launch-story{background:linear-gradient(145deg,#a58cff,#35225f);color:white;width:100%;height:100%;padding:18px}
+.launch-story b{font:900 28px/.9 Montserrat;display:block;margin-top:24px}
+.launch-story span{display:inline-block;background:white;color:#201832;padding:8px 10px;font:800 8px Montserrat;margin-top:17px}
+.launch-teaser{background:#d9d0ff;width:100%;height:100%;padding:15px;color:#17151e}
+.launch-teaser .tile{height:95px;background:linear-gradient(140deg,#c1aaff,#4f348e);margin-top:13px;display:flex;align-items:center;justify-content:center;color:white;font:900 12px Montserrat;letter-spacing:2px}
+.promo-post{background:#d8ff56;color:#111;width:100%;height:100%;padding:17px;position:relative}
+.promo-post b{font:900 36px/.82 Montserrat;letter-spacing:-3px;display:block;margin-top:17px}
+.promo-post .burst{position:absolute;right:10px;bottom:18px;width:83px;height:83px;border-radius:50%;background:#111;color:#d8ff56;display:flex;align-items:center;justify-content:center;font:900 22px Montserrat;transform:rotate(10deg)}
+.promo-story{background:#17151e;color:white;width:100%;height:100%;padding:16px}
+.promo-story b{font:900 29px/.9 Montserrat;display:block;margin-top:22px;color:#d8ff56}
+.promo-story span{display:block;margin-top:16px;border:1px solid #d8ff56;padding:8px;text-align:center;font:800 8px Montserrat}
+.promo-carousel{background:#e9e3d7;width:100%;height:100%;padding:12px;color:#111}
+.promo-carousel .blocks{display:flex;gap:5px;margin-top:15px}
+.promo-carousel .blocks i{display:block;flex:1;height:95px;background:linear-gradient(145deg,#bca9f3,#26202d)}
+.promo-carousel b{font:900 20px Montserrat;display:block;margin-top:9px}
+.poll-art{background:#d8d0ff;width:100%;height:100%;padding:14px;color:#17151e}
+.poll-art b{font:900 23px/.9 Montserrat;display:block}
+.poll-art .choices{display:flex;gap:7px;margin-top:14px}
+.poll-art .choices span{flex:1;height:92px;background:linear-gradient(140deg,#bba9ff,#49327f);display:flex;align-items:end;justify-content:center;color:white;font:800 9px Montserrat;padding-bottom:8px}
+.question-art{background:#17151e;color:white;width:100%;height:100%;padding:16px}
+.question-art b{font:900 23px/.95 Montserrat;color:#c2aaff;display:block;margin-top:18px}
+.question-art span{display:block;border:1px solid #a58cff;padding:8px;margin-top:13px;font-size:9px}
+.community-art{background:#d9ff58;color:#111;width:100%;height:100%;padding:15px}
+.community-art b{font:900 21px/.95 Montserrat;display:block;margin-top:17px}
+.community-art .avatars{display:flex;margin-top:15px}
+.community-art .avatars i{width:35px;height:35px;border-radius:50%;background:#17151e;border:2px solid #d9ff58;margin-right:-5px}
+.campaign-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid #e7e3ec}
+.plan-item b{font:800 9px Montserrat;letter-spacing:1px;display:block;margin-bottom:7px}
+.plan-item p{font-size:11px;color:#6c6874;line-height:1.55;margin:0}
+.copy-sample{background:#f0edf6;padding:15px;margin-top:18px;font-size:11px;line-height:1.65;color:#4d4858}
+.copy-sample b{font:800 9px Montserrat;letter-spacing:1px;color:var(--purple)}
+@media(max-width:760px){.kit-grid,.campaign-plan{grid-template-columns:1fr}.kit-head{display:block}.kit-head p{margin-top:10px}.asset-art{height:210px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="#">PIXEL<span>.</span>CREATIVO</a><div class="navlinks"><a href="#portfolio">Portfolio</a><a href="#campaigns">Campaigns</a><a href="#results">Evaluation</a></div><span class="menu">SOCIAL MEDIA AGENCY</span></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Creative agency · Social media campaign</div><h1>MAKE YOUR<br>BRAND <span>MOVE.</span></h1><p>We turn ideas into scroll-stopping content. Discover our sample campaign projects created for URBANIX, a streetwear brand with an urban attitude.</p><a class="button" href="#campaigns">Explore the projects ↘</a></div><div class="hero-art"><div class="orbit"></div><div class="hero-card"><small>URBANIX / STREET CULTURE</small><div class="model"></div><span class="sticker">NEW DROP</span><strong>OWN<br>YOUR<br>STYLE.</strong></div></div></div></section>
+<div class="strip">IDEAS THAT CONNECT&nbsp;&nbsp; • &nbsp;&nbsp;DESIGN THAT STANDS OUT&nbsp;&nbsp; • &nbsp;&nbsp;CONTENT THAT MOVES</div>
+<section class="section" id="portfolio"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected client work / 2026</div><h2>One brand.<br>Three campaign goals.</h2></div><p>Pixel Creativo presents a sample social media campaign for URBANIX. Explore each campaign's creative brief, sample posts, stories, content formats, audience, key message and call to action. These case studies show how Pixel Creativo turns a business goal into a coordinated set of social media assets.</p></div></div></section>
+<section class="section" id="campaigns" style="padding-top:0"><div class="wrap">
+<article class="project"><div class="project-copy"><div class="number">01 / PRODUCT LAUNCH</div><h3>THE NEW DROP</h3><p>Introduce the new URBANIX collection with bold visuals and a strong product identity. The creative focuses on the attitude of streetwear and makes the launch feel like an event.</p><div class="pills"><span class="pill">AWARENESS</span><span class="pill">NEW COLLECTION</span><span class="pill">INSTAGRAM</span></div><div class="deliverables"><b>Sample deliverables:</b><br>• Instagram launch post<br>• Story countdown<br>• Collection teaser creative</div></div><div class="visual launch"><div class="poster"><div class="micro">URBANIX® &nbsp; / &nbsp; STREETWEAR</div><div class="drop">NEW<br>DROP<br>2026</div><div class="silhouette"></div><div class="bottomline"><span>OWN YOUR STYLE</span><span>SHOP THE DROP ↗</span></div></div>
+<div class="deep-dive">
+ <div class="deep-head"><div><div class="eyebrow">Campaign development / 01</div><h4>What Pixel Creativo created</h4></div><p>A coordinated launch sequence that introduces the collection, builds anticipation and directs people to discover the new products.</p></div>
+ <div class="asset-grid">
+  <div class="asset"><div class="asset-no">PIECE 01 / TEASER POST</div><h5>Something new is coming.</h5><p>A mysterious close-up of the collection, using purple lighting, dark backgrounds and bold typography to create curiosity before launch day.</p><div class="sample"><b>COMING SOON.</b><br>A new streetwear chapter is almost here.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 02 / LAUNCH POST</div><h5>The New Drop 2026</h5><p>The main campaign poster reveals the collection. The model and clothing take center stage, supported by a clear headline and product-focused composition.</p><div class="sample"><b>THE NEW DROP IS HERE.</b><br>Fresh fits. New energy. Find your next look.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 03 / STORY COUNTDOWN</div><h5>Launch day reminder</h5><p>A vertical Story with a countdown sticker and a short message. It reminds followers when the collection becomes available.</p><div class="sample"><b>THE COUNTDOWN IS ON.</b><br>Set your reminder. Don't miss the drop.</div></div>
+ </div>
+ <div class="copyline"><strong>CAPTION / INSTAGRAM</strong>New season, new attitude. The URBANIX 2026 drop is here. Discover the pieces and make them yours. <b>Shop the collection now.</b></div>
+ <div class="strategy-row"><div class="strategy-box"><span>CAMPAIGN OBJECTIVE</span><p>Build awareness for the new collection and bring visitors to the product page.</p></div><div class="strategy-box"><span>CALL TO ACTION</span><p>“Shop the collection” — direct followers from the post or Story to the online store.</p></div></div>
+</div></div><div class="campaign-kit">
+<div class="kit-head"><div><div class="kit-label">Campaign production / 01</div><h4>THE NEW DROP — Content kit</h4></div><p>A coordinated launch sequence that builds anticipation, reveals the collection and directs interested viewers to the store.</p></div>
+<div class="kit-grid">
+<div class="asset"><div class="asset-art"><div class="launch-post"><small>URBANIX / DROP 01</small><b>THE<br>STREETS<br>ARE YOURS.</b><div class="mini-model"></div></div></div><small>ASSET 01 · FEED POST</small><h5>Collection announcement</h5><p>Main launch graphic for the Instagram feed. Introduces the collection name and establishes its visual identity.</p></div>
+<div class="asset"><div class="asset-art"><div class="launch-story"><small>URBANIX STORIES</small><b>3 DAYS<br>UNTIL THE<br>NEW DROP.</b><span>SET YOUR REMINDER ↗</span></div></div><small>ASSET 02 · STORY</small><h5>Countdown teaser</h5><p>Vertical story published before launch to create anticipation and encourage viewers to return.</p></div>
+<div class="asset"><div class="asset-art"><div class="launch-teaser"><small>COMING SOON / URBANIX</small><div class="tile">NEW SEASON</div><b style="font:900 17px Montserrat;display:block;margin-top:10px">A NEW WAY<br>TO EXPRESS.</b></div></div><small>ASSET 03 · TEASER</small><h5>Collection preview</h5><p>A preview creative that reveals the mood and style of the collection without showing every product at once.</p></div>
+</div>
+<div class="campaign-plan">
+<div class="plan-item"><b>CAMPAIGN MESSAGE</b><p>“Own your style.” The new collection is a way to express your identity through streetwear.</p></div>
+<div class="plan-item"><b>TARGET AUDIENCE</b><p>Young people interested in streetwear, urban fashion and discovering new clothing collections.</p></div>
+<div class="plan-item"><b>CALL TO ACTION</b><p>“Discover the new drop” / “Shop the collection”. Direct users to the brand's store or product catalogue.</p></div>
+</div>
+<div class="copy-sample"><b>CAPTION SAMPLE</b><br>New season. New energy. The URBANIX drop is here. Find the pieces that match your attitude. Discover the collection now. #URBANIX #NewDrop #Streetwear</div>
+</div></article>
+<article class="project"><div class="project-copy"><div class="number">02 / PROMOTION</div><h3>LESS WAITING.<br>MORE STYLE.</h3><p>Highlight a limited-time offer through a high-contrast promotional design. The message is direct, easy to understand and built to encourage visits to the online store.</p><div class="pills"><span class="pill">CONVERSION</span><span class="pill">LIMITED OFFER</span><span class="pill">CALL TO ACTION</span></div><div class="deliverables"><b>Sample deliverables:</b><br>• Discount announcement post<br>• Promotional story<br>• “Shop now” call-to-action ad</div></div><div class="visual sale"><div class="sale-poster"><div class="micro">URBANIX / SPECIAL OFFER</div><div class="sale-word">STYLE<br>ON<br>SALE.</div><div class="circle"></div><div class="discount">-30%</div><div class="sale-foot">LIMITED TIME · SHOP NOW ↗</div></div>
+<div class="deep-dive">
+ <div class="deep-head"><div><div class="eyebrow">Campaign development / 02</div><h4>What Pixel Creativo created</h4></div><p>A short promotional campaign that makes the offer easy to notice, understand and act on across the brand's social channels.</p></div>
+ <div class="asset-grid">
+  <div class="asset"><div class="asset-no">PIECE 01 / PROMO POST</div><h5>30% OFF selected styles</h5><p>A high-contrast square graphic puts the discount first. The offer is the main visual element, with a simple supporting line and URBANIX branding.</p><div class="sample"><b>STYLE ON SALE.</b><br>Get 30% off selected styles. Limited time.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 02 / STORY AD</div><h5>Don't miss the offer</h5><p>A vertical version adapted for Stories. It repeats the discount, adds urgency and leaves space for a link sticker to the store.</p><div class="sample"><b>YOUR NEXT FIT, FOR LESS.</b><br>Tap to explore the offer.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 03 / REMINDER</div><h5>Last chance creative</h5><p>A reminder post for the final stage of the promotion. A short headline reinforces that the offer is temporary without overcrowding the design.</p><div class="sample"><b>LAST CALL.</b><br>Your favorite styles won't wait forever.</div></div>
+ </div>
+ <div class="copyline"><strong>CAPTION / INSTAGRAM</strong>Your streetwear favorites are calling. Get <b>30% OFF selected styles</b> for a limited time. Find your next fit before the offer ends. <b>Tap the link and shop now.</b></div>
+ <div class="strategy-row"><div class="strategy-box"><span>CAMPAIGN OBJECTIVE</span><p>Encourage product-page visits and potential purchases by communicating a clear, attractive offer.</p></div><div class="strategy-box"><span>CALL TO ACTION</span><p>“Shop now” — take interested users directly to the promotional products. The 30% offer is a fictional campaign concept.</p></div></div>
+</div></div><div class="campaign-kit">
+<div class="kit-head"><div><div class="kit-label">Campaign production / 02</div><h4>LIMITED OFFER — Content kit</h4></div><p>A promotional sequence that makes the offer easy to notice, explains its value and gives the audience a clear next step.</p></div>
+<div class="kit-grid">
+<div class="asset"><div class="asset-art"><div class="promo-post"><small>URBANIX / SPECIAL OFFER</small><b>MORE<br>STYLE.<br>LESS PRICE.</b><div class="burst">-30%</div></div></div><small>ASSET 01 · FEED POST</small><h5>Discount announcement</h5><p>High-impact promotional post featuring the discount as the main visual element and a clear limited-time message.</p></div>
+<div class="asset"><div class="asset-art"><div class="promo-story"><small>URBANIX STORIES / SALE</small><b>YOUR<br>NEXT FIT<br>IS ON SALE.</b><span>SHOP THE OFFER ↗</span></div></div><small>ASSET 02 · STORY</small><h5>Quick offer reminder</h5><p>Short vertical format designed for quick viewing, with a direct call to action that leads to the offer.</p></div>
+<div class="asset"><div class="asset-art"><div class="promo-carousel"><small>THE URBANIX SALE</small><b>FIND YOUR<br>NEXT FAVORITE.</b><div class="blocks"><i></i><i></i><i></i></div><b style="font-size:13px">SELECTED ITEMS · LIMITED TIME</b></div></div><small>ASSET 03 · CAROUSEL</small><h5>Featured products</h5><p>Multi-slide post to highlight selected items, show product options and remind customers of the promotion.</p></div>
+</div>
+<div class="campaign-plan">
+<div class="plan-item"><b>CAMPAIGN MESSAGE</b><p>“Less waiting. More style.” A limited-time opportunity to get selected URBANIX pieces at a special price.</p></div>
+<div class="plan-item"><b>TARGET AUDIENCE</b><p>Potential customers who follow fashion accounts, compare options and respond to special offers.</p></div>
+<div class="plan-item"><b>CALL TO ACTION</b><p>“Shop now”. Send users to the product page or online catalogue where they can view the offer.</p></div>
+</div>
+<div class="copy-sample"><b>CAPTION SAMPLE</b><br>Your next favorite fit is waiting. Enjoy a special offer on selected URBANIX pieces for a limited time. Don't miss it — shop now. #URBANIX #StreetwearSale #LimitedOffer</div>
+</div></article>
+<article class="project"><div class="project-copy"><div class="number">03 / ENGAGEMENT</div><h3>WHAT'S<br>YOUR STYLE?</h3><p>Invite followers to participate by choosing their favorite outfit. Interactive stories and polls turn the audience into part of the brand conversation.</p><div class="pills"><span class="pill">COMMUNITY</span><span class="pill">POLL & VOTE</span><span class="pill">INSTAGRAM STORIES</span></div><div class="deliverables"><b>Sample deliverables:</b><br>• “Choose your fit” story<br>• Outfit A vs. Outfit B poll<br>• Repost of audience responses</div></div><div class="visual engage"><div class="phone"><div class="phone-top"><span>URBANIX</span><span>● ● ●</span></div><div class="story-label">YOUR STYLE / YOUR RULES</div><h4>WHICH FIT<br>IS YOU?</h4><div class="outfit">FIT A&nbsp; / &nbsp;FIT B</div><div class="poll">LOOK A <span></span></div><div class="poll">LOOK B <span style="width:65%"></span></div><div style="text-align:center;font:800 8px Montserrat;margin-top:12px;color:#7658cb">VOTE NOW ↗</div></div>
+<div class="deep-dive">
+ <div class="deep-head"><div><div class="eyebrow">Campaign development / 03</div><h4>What Pixel Creativo created</h4></div><p>An interactive Story sequence that gives followers a simple way to participate and makes the URBANIX account feel more connected to its audience.</p></div>
+ <div class="asset-grid">
+  <div class="asset"><div class="asset-no">PIECE 01 / INTERACTIVE STORY</div><h5>Choose your fit</h5><p>Two outfit visuals appear side by side. A poll sticker lets followers vote for their favorite look: Fit A or Fit B.</p><div class="sample"><b>WHICH FIT IS YOU?</b><br>FIT A  ◯ &nbsp;&nbsp; FIT B  ◯<br>Vote for your favorite look.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 02 / FOLLOW-UP STORY</div><h5>Show us your style</h5><p>A question sticker invites followers to share how they would style a URBANIX piece, opening space for answers and ideas.</p><div class="sample"><b>HOW WOULD YOU STYLE IT?</b><br>Tell us your outfit idea.</div></div>
+  <div class="asset"><div class="asset-no">PIECE 03 / COMMUNITY POST</div><h5>The community chooses</h5><p>A follow-up graphic shares the poll's favorite look once responses have been collected. It thanks participants and encourages them to keep interacting.</p><div class="sample"><b>YOU PICKED THE LOOK.</b><br>Thanks for voting. More style battles soon.</div></div>
+ </div>
+ <div class="copyline"><strong>CAPTION / INSTAGRAM</strong>One brand, two different vibes. Which outfit would you wear? Vote in our Story and tell us why. <b>Your style, your rules.</b></div>
+ <div class="strategy-row"><div class="strategy-box"><span>CAMPAIGN OBJECTIVE</span><p>Increase interaction, encourage replies and learn which styles the audience prefers.</p></div><div class="strategy-box"><span>CALL TO ACTION</span><p>“Vote now” / “Tell us your style” — invite followers to use the poll and question stickers.</p></div></div>
+</div></div><div class="campaign-kit">
+<div class="kit-head"><div><div class="kit-label">Campaign production / 03</div><h4>WHAT'S YOUR STYLE? — Content kit</h4></div><p>An interaction-led campaign that invites followers to participate, share preferences and become active members of the URBANIX community.</p></div>
+<div class="kit-grid">
+<div class="asset"><div class="asset-art"><div class="poll-art"><small>URBANIX / OUTFIT BATTLE</small><b>WHICH FIT<br>WOULD YOU<br>CHOOSE?</b><div class="choices"><span>LOOK A</span><span>LOOK B</span></div></div></div><small>ASSET 01 · POLL STORY</small><h5>Outfit A vs. Outfit B</h5><p>Interactive story using a poll sticker so followers can vote for their favorite look.</p></div>
+<div class="asset"><div class="asset-art"><div class="question-art"><small>URBANIX / YOUR VOICE</small><b>DESCRIBE<br>YOUR STYLE<br>IN 3 WORDS.</b><span>TYPE YOUR ANSWER HERE…</span></div></div><small>ASSET 02 · QUESTION STORY</small><h5>Audience question</h5><p>Question sticker invites followers to describe their style and share ideas in their own words.</p></div>
+<div class="asset"><div class="asset-art"><div class="community-art"><small>URBANIX COMMUNITY</small><b>YOUR FIT.<br>YOUR RULES.<br>YOUR COMMUNITY.</b><div class="avatars"><i></i><i></i><i></i><i></i></div></div></div><small>ASSET 03 · COMMUNITY POST</small><h5>Share your look</h5><p>Feed creative encouraging customers to tag the brand and share their URBANIX outfits.</p></div>
+</div>
+<div class="campaign-plan">
+<div class="plan-item"><b>CAMPAIGN MESSAGE</b><p>“Your style, your rules.” URBANIX celebrates individual expression and wants its audience to be part of the brand.</p></div>
+<div class="plan-item"><b>TARGET AUDIENCE</b><p>Existing followers, streetwear fans and customers who enjoy sharing outfits and participating in social content.</p></div>
+<div class="plan-item"><b>CALL TO ACTION</b><p>“Vote”, “Tell us your style” and “Tag @URBANIX”. Encourage direct participation rather than an immediate purchase.</p></div>
+</div>
+<div class="copy-sample"><b>CAPTION SAMPLE</b><br>One question: which fit represents you? Vote in our story, tell us why and tag URBANIX in your look. We want to see your style. #URBANIX #YourStyleYourRules</div>
+</div></article>
+</div></section>
+<section class="metrics" id="results"><div class="wrap"><div class="eyebrow">Campaign evaluation</div><h2>Creative ideas.<br>Measurable goals.</h2><p>Each sample project is designed around the three evaluation indicators established by Pixel Creativo. These are the metrics we would monitor after publishing the campaign.</p><div class="metric-grid"><div class="metric"><strong>01 / REACH</strong><span>How many people see the campaign content.</span></div><div class="metric"><strong>02 / ENGAGEMENT</strong><span>Likes, comments, shares, saves and story interactions.</span></div><div class="metric"><strong>03 / CLICKS</strong><span>How many people click the link or call to action.</span></div></div><p class="note">Portfolio concept: all campaign visuals are sample creatives. No real campaign results or performance data are being claimed.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><div class="eyebrow" style="color:#e4dcff">Pixel Creativo × URBANIX</div><h2>LET'S MAKE<br>IT HAPPEN.</h2><p>Creating and growing. One campaign at a time.</p></div><div class="brand">PIXEL<span style="color:#21183c">.</span>CREATIVO</div></div></footer>
+</body></html>
